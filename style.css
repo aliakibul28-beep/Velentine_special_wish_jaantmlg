@@ -1,0 +1,41 @@
+* { padding: 0; margin: 0; box-sizing: border-box; }
+body { 
+    display: flex; justify-content: center; align-items: center; 
+    min-height: 100vh; background: #fff5f7; font-family: "Quicksand", sans-serif; 
+    overflow: hidden; position: relative;
+}
+.heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.floating-heart { position: absolute; color: #ff8fa3; opacity: 0.6; animation: moveUp 4s linear infinite; }
+@keyframes moveUp { 0% { transform: translateY(100vh) scale(0.5); } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+.background-logo { 
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+    font-size: 6rem; font-weight: bold; color: rgba(255, 182, 193, 0.2); 
+    z-index: -1; text-transform: uppercase; 
+}
+
+.container { text-align: center; z-index: 10; width: 90%; max-width: 400px; }
+.local-gif { width: 100%; border-radius: 15px; margin-bottom: 1.5rem; }
+.question { font-size: 2.2rem; color: #d63384; margin-bottom: 1.5rem; }
+
+.button-container { display: flex; justify-content: center; gap: 20px; position: relative; min-height: 80px; }
+.btn { 
+    padding: 10px 25px; border: none; border-radius: 50px; 
+    font-size: 16px; cursor: pointer; background-color: #ff54a4; 
+    color: white; font-weight: bold; min-width: 100px;
+}
+
+.no-btn { position: absolute; left: 55%; transition: 0.2s ease; white-space: nowrap; }
+.yes-btn { position: absolute; right: 55%; z-index: 20; }
+
+.cssload-main { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.cssload-heart { 
+    width: 40px; height: 40px; background: red; position: relative; transform: rotate(-45deg);
+    animation: beat 0.5s infinite alternate;
+}
+.cssload-heart:before, .cssload-heart:after { 
+    content: ""; width: 40px; height: 40px; background: red; border-radius: 50%; position: absolute;
+}
+.cssload-heart:before { top: -20px; left: 0; }
+.cssload-heart:after { left: 20px; top: 0; }
+@keyframes beat { from { transform: rotate(-45deg) scale(1); } to { transform: rotate(-45deg) scale(1.2); } }
